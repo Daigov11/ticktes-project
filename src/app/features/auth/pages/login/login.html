@@ -1,0 +1,133 @@
+<section class="login-page">
+  <div class="login-layout">
+    <div class="login-brand-panel">
+      <div class="brand-badge">Angular 20 · IT Support Platform</div>
+
+      <h1>TI Manager</h1>
+      <p class="brand-text">
+        Plataforma para la gestión de incidencias, activos TI y usuarios en un
+        entorno empresarial moderno.
+      </p>
+
+      <div class="feature-list">
+        <article class="feature-card">
+          <h3>Incidencias centralizadas</h3>
+          <p>Controla tickets, prioridades, estados y responsables.</p>
+        </article>
+
+        <article class="feature-card">
+          <h3>Inventario de activos</h3>
+          <p>Administra laptops, impresoras, routers y equipos críticos.</p>
+        </article>
+
+        <article class="feature-card">
+          <h3>Visión operativa</h3>
+          <p>Consulta métricas, carga de trabajo y salud general del sistema.</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="login-card-wrapper">
+      <article class="login-card">
+        <div class="login-card-header">
+          <p class="eyebrow">Welcome back</p>
+          <h2>Sign in</h2>
+          <p class="subtitle">
+            Ingresa con tu cuenta para acceder al panel de gestión.
+          </p>
+        </div>
+
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate class="login-form">
+          <div class="field">
+            <label for="email">Email</label>
+            <input
+              id="email"
+              type="email"
+              formControlName="email"
+              placeholder="admin@timanager.com"
+              [class.invalid]="email.invalid && email.touched"
+            />
+
+            @if (email.invalid && email.touched) {
+              <small class="error-text">
+                @if (email.errors?.['required']) {
+                  El correo es obligatorio.
+                } @else if (email.errors?.['email']) {
+                  Ingresa un correo válido.
+                }
+              </small>
+            }
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+
+            <div class="password-field">
+              <input
+                id="password"
+                [type]="showPassword ? 'text' : 'password'"
+                formControlName="password"
+                placeholder="••••••••"
+                [class.invalid]="password.invalid && password.touched"
+              />
+
+              <button
+                type="button"
+                class="toggle-password"
+                (click)="togglePasswordVisibility()"
+              >
+                {{ showPassword ? 'Ocultar' : 'Ver' }}
+              </button>
+            </div>
+
+            @if (password.invalid && password.touched) {
+              <small class="error-text">
+                @if (password.errors?.['required']) {
+                  La contraseña es obligatoria.
+                } @else if (password.errors?.['minlength']) {
+                  La contraseña debe tener al menos 6 caracteres.
+                }
+              </small>
+            }
+          </div>
+
+          <div class="form-row">
+            <label class="checkbox-row">
+              <input type="checkbox" formControlName="rememberMe" />
+              <span>Recordarme</span>
+            </label>
+
+            <a routerLink="/dashboard" class="text-link">Forgot password?</a>
+          </div>
+
+          @if (loginError) {
+            <div class="alert-error">
+              {{ loginError }}
+            </div>
+          }
+
+          <button
+            type="submit"
+            class="btn-submit"
+            [disabled]="isSubmitting"
+          >
+            {{ isSubmitting ? 'Ingresando...' : 'Ingresar' }}
+          </button>
+
+          <button
+            type="button"
+            class="btn-demo"
+            (click)="fillDemoCredentials()"
+          >
+            Usar credenciales demo
+          </button>
+        </form>
+
+        <div class="login-footer">
+          <span>Demo credentials:</span>
+          <strong>admin@timanager.com / Admin123</strong>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

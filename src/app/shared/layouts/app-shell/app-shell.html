@@ -1,0 +1,27 @@
+<div class="shell">
+  <aside class="sidebar">
+    <div>
+      <div class="brand">
+        <h2>TI Manager</h2>
+        <p>Incidencias y Activos</p>
+      </div>
+
+      <nav class="nav">
+        <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+        <a routerLink="/incidents" routerLinkActive="active">Incidencias</a>
+        <a routerLink="/assets" routerLinkActive="active">Activos</a>
+        <a routerLink="/users" routerLinkActive="active">Usuarios</a>
+      </nav>
+    </div>
+
+    <div class="sidebar-footer">
+      <button type="button" class="logout-btn" (click)="logout()">
+        Logout
+      </button>
+    </div>
+  </aside>
+
+  <main class="content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

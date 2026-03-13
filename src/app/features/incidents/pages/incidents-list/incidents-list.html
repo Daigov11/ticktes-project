@@ -1,0 +1,149 @@
+<section class="page">
+  <div class="page-header">
+    <div>
+      <h1>Incident Management</h1>
+      <p>Monitor, filter and review IT support incidents.</p>
+    </div>
+<a routerLink="/incidents/new" class="btn-primary">+ New Incident</a>
+  </div>
+
+  <div class="stats-grid">
+    <article class="stat-card">
+      <span>Total</span>
+      <strong>{{ totalIncidents }}</strong>
+    </article>
+
+    <article class="stat-card">
+      <span>Open</span>
+      <strong>{{ openIncidents }}</strong>
+    </article>
+
+    <article class="stat-card">
+      <span>In Progress</span>
+      <strong>{{ inProgressIncidents }}</strong>
+    </article>
+
+    <article class="stat-card">
+      <span>Resolved</span>
+      <strong>{{ resolvedIncidents }}</strong>
+    </article>
+  </div>
+
+  <div class="toolbar">
+    <div class="field">
+      <label for="search">Search</label>
+      <input
+        id="search"
+        type="text"
+        placeholder="Search by code, title, reporter or assignee"
+        [(ngModel)]="searchTerm"
+      />
+    </div>
+
+    <div class="field">
+      <label for="status">Status</label>
+      <select id="status" [(ngModel)]="statusFilter">
+        <option value="All">All</option>
+        <option value="Open">Open</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Resolved">Resolved</option>
+        <option value="Closed">Closed</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="priority">Priority</label>
+      <select id="priority" [(ngModel)]="priorityFilter">
+        <option value="All">All</option>
+        <option value="Low">Low</option>
+        <option value="Medium">Medium</option>
+        <option value="High">High</option>
+        <option value="Critical">Critical</option>
+      </select>
+    </div>
+  </div>
+
+  @if (isLoading) {
+    <div class="table-card">
+      <p class="empty-state">Cargando incidencias desde la API...</p>
+    </div>
+  } @else if (errorMessage) {
+    <div class="table-card">
+      <p class="empty-state">{{ errorMessage }}</p>
+    </div>
+  } @else {
+    <div class="table-card">
+      <div class="table-responsive">
+        <table>
+          <thead>
+<tr>
+  <th>Code</th>
+
+  <th>Title</th>
+  <th>Category</th>
+  <th>Priority</th>
+  <th>Status</th>
+  <th>Assigned To</th>
+  <th>Reported By</th>
+  <th>Asset</th>
+  <th>Created At</th>
+  <th>Actions</th>
+</tr>
+          </thead>
+
+          <tbody>
+            
+            @for (incident of filteredIncidents; track incident.id) {
+              <tr>
+                <td>{{ incident.code }}</td>
+                
+                <td>{{ incident.title }}</td>
+                
+                <td>{{ incident.category }}</td>
+                
+                <td>
+                  <span class="badge" [class]="'badge priority-' + incident.priority.toLowerCase()">
+                    {{ incident.priority }}
+                  </span>
+                  
+                </td>
+                <td>
+                  <span class="badge" [class]="'badge status-' + incident.status.toLowerCase().replace(' ', '-')">
+                    {{ incident.status }}
+                  </span>
+                </td>
+                <td>{{ incident.assignedTo }}</td>
+                <td>{{ incident.reportedBy }}</td>
+                <td>{{ incident.asset }}</td>
+                <td>{{ incident.createdAt | date:'short' }}</td>
+<td>
+  <div class="table-actions">
+    <a [routerLink]="['/incidents', incident.id, 'edit']" class="table-link">
+      Edit
+    </a>
+
+    <button
+      type="button"
+      class="table-delete"
+      [disabled]="deletingId === incident.id"
+      (click)="deleteIncident(incident)"
+    >
+      {{ deletingId === incident.id ? 'Deleting...' : 'Delete' }}
+    </button>
+  </div>
+</td>
+              </tr>
+            } @empty {
+              <tr>
+<td colspan="10" class="empty-state">
+                    No incidents found with the selected filters.
+                </td>
+                
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  }
+</section>

@@ -1,0 +1,179 @@
+<section class="incident-create-page">
+  <div class="page-header">
+    <div>
+      <p class="eyebrow">Incident Management</p>
+      <h1>Create New Incident</h1>
+      <p class="subtitle">
+        Registra una nueva incidencia y guárdala directamente en NestJS/MySQL.
+      </p>
+    </div>
+
+    <a routerLink="/incidents" class="btn-secondary">Back to list</a>
+  </div>
+
+  <article class="form-card">
+    <form [formGroup]="incidentForm" (ngSubmit)="onSubmit()" novalidate class="incident-form">
+      <div class="grid grid-2">
+        <div class="field">
+          <label for="code">Code</label>
+          <input
+            id="code"
+            type="text"
+            formControlName="code"
+            placeholder="INC-1007"
+            [class.invalid]="code.invalid && code.touched"
+          />
+          @if (code.invalid && code.touched) {
+            <small class="error-text">
+              @if (code.errors?.['required']) {
+                El código es obligatorio.
+              } @else if (code.errors?.['maxlength']) {
+                Máximo 20 caracteres.
+              }
+            </small>
+          }
+        </div>
+
+        <div class="field">
+          <label for="category">Category</label>
+          <input
+            id="category"
+            type="text"
+            formControlName="category"
+            placeholder="Network"
+            [class.invalid]="category.invalid && category.touched"
+          />
+          @if (category.invalid && category.touched) {
+            <small class="error-text">
+              @if (category.errors?.['required']) {
+                La categoría es obligatoria.
+              } @else if (category.errors?.['maxlength']) {
+                Máximo 50 caracteres.
+              }
+            </small>
+          }
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="title">Title</label>
+        <input
+          id="title"
+          type="text"
+          formControlName="title"
+          placeholder="Describe the incident briefly"
+          [class.invalid]="title.invalid && title.touched"
+        />
+        @if (title.invalid && title.touched) {
+          <small class="error-text">
+            @if (title.errors?.['required']) {
+              El título es obligatorio.
+            } @else if (title.errors?.['maxlength']) {
+              Máximo 150 caracteres.
+            }
+          </small>
+        }
+      </div>
+
+      <div class="grid grid-2">
+        <div class="field">
+          <label for="priority">Priority</label>
+          <select id="priority" formControlName="priority">
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+            <option value="Critical">Critical</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="status">Status</label>
+          <select id="status" formControlName="status">
+            <option value="Open">Open</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Resolved">Resolved</option>
+            <option value="Closed">Closed</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="field">
+          <label for="assignedTo">Assigned To</label>
+          <input
+            id="assignedTo"
+            type="text"
+            formControlName="assignedTo"
+            placeholder="Ana Torres"
+            [class.invalid]="assignedTo.invalid && assignedTo.touched"
+          />
+          @if (assignedTo.invalid && assignedTo.touched) {
+            <small class="error-text">
+              @if (assignedTo.errors?.['required']) {
+                El responsable es obligatorio.
+              } @else if (assignedTo.errors?.['maxlength']) {
+                Máximo 80 caracteres.
+              }
+            </small>
+          }
+        </div>
+
+        <div class="field">
+          <label for="reportedBy">Reported By</label>
+          <input
+            id="reportedBy"
+            type="text"
+            formControlName="reportedBy"
+            placeholder="Luis Mendoza"
+            [class.invalid]="reportedBy.invalid && reportedBy.touched"
+          />
+          @if (reportedBy.invalid && reportedBy.touched) {
+            <small class="error-text">
+              @if (reportedBy.errors?.['required']) {
+                El reportante es obligatorio.
+              } @else if (reportedBy.errors?.['maxlength']) {
+                Máximo 80 caracteres.
+              }
+            </small>
+          }
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="asset">Asset</label>
+        <input
+          id="asset"
+          type="text"
+          formControlName="asset"
+          placeholder="Dell Latitude 5420 / FortiClient VPN / Printer HP..."
+          [class.invalid]="asset.invalid && asset.touched"
+        />
+        @if (asset.invalid && asset.touched) {
+          <small class="error-text">
+            @if (asset.errors?.['required']) {
+              El activo es obligatorio.
+            } @else if (asset.errors?.['maxlength']) {
+              Máximo 100 caracteres.
+            }
+          </small>
+        }
+      </div>
+
+      @if (submitError) {
+        <div class="alert-error">
+          {{ submitError }}
+        </div>
+      }
+
+      <div class="form-actions">
+        <button type="button" class="btn-demo" (click)="fillDemoData()">
+          Fill demo data
+        </button>
+
+        <button type="submit" class="btn-primary" [disabled]="isSubmitting">
+          {{ isSubmitting ? 'Saving...' : 'Save incident' }}
+        </button>
+      </div>
+    </form>
+  </article>
+</section>

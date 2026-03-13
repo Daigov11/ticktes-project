@@ -1,0 +1,170 @@
+<section class="dashboard">
+  <div class="hero-card">
+    <div class="hero-copy">
+      <span class="eyebrow">IT Incident Management</span>
+      <h1>Operations Dashboard</h1>
+      <p>
+        Centralized overview of incident flow, team workload and operational status.
+      </p>
+
+      <div class="hero-actions">
+        <a routerLink="/incidents" class="btn-primary">View incidents</a>
+        <a routerLink="/users" class="btn-secondary">View users</a>
+      </div>
+    </div>
+
+    <div class="hero-panel">
+      <div class="mini-kpi">
+        <span>Resolution rate</span>
+        <strong>{{ resolutionRate }}%</strong>
+      </div>
+
+      <div class="mini-kpi">
+        <span>Critical rate</span>
+        <strong>{{ criticalRate }}%</strong>
+      </div>
+    </div>
+  </div>
+
+  @if (isLoading) {
+    <article class="panel">
+      <p class="empty-message">Cargando dashboard desde la API...</p>
+    </article>
+  } @else if (errorMessage) {
+    <article class="panel">
+      <p class="empty-message">{{ errorMessage }}</p>
+    </article>
+  } @else {
+    <div class="stats-grid">
+      @for (stat of stats; track stat.label) {
+        <article class="stat-card" [class]="'tone-' + stat.tone">
+          <span>{{ stat.label }}</span>
+          <strong>{{ stat.value }}</strong>
+          <small>{{ stat.helper }}</small>
+        </article>
+      }
+    </div>
+
+    <div class="dashboard-grid">
+      <article class="panel panel-wide">
+        <div class="panel-header">
+          <div>
+            <h2>Recent incidents</h2>
+            <p>Latest support activity in the system</p>
+          </div>
+          <a routerLink="/incidents" class="text-link">See all</a>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Title</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Assigned To</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              @for (incident of recentIncidents; track incident.id) {
+                <tr>
+                  <td>{{ incident.code }}</td>
+                  <td>{{ incident.title }}</td>
+                  <td>
+                    <span class="badge" [class]="'badge priority-' + incident.priority.toLowerCase()">
+                      {{ incident.priority }}
+                    </span>
+                  </td>
+                  <td>
+                    <span class="badge" [class]="'badge status-' + incident.status.toLowerCase().replace(' ', '-')">
+                      {{ incident.status }}
+                    </span>
+                  </td>
+                  <td>{{ incident.assignedTo }}</td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="5" class="empty-message">No recent incidents found.</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Team workload</h2>
+            <p>Current assignment distribution</p>
+          </div>
+        </div>
+
+        <div class="workload-list">
+          @for (member of workload; track member.name) {
+            <div class="workload-item">
+              <div class="workload-top">
+                <span>{{ member.name }}</span>
+                <strong>{{ member.tickets }} tickets</strong>
+              </div>
+
+              <div class="progress">
+                <div class="progress-bar" [style.width.%]="member.percent"></div>
+              </div>
+            </div>
+          } @empty {
+            <p class="empty-message">No workload data available.</p>
+          }
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Status breakdown</h2>
+            <p>Quick operational overview</p>
+          </div>
+        </div>
+
+        <div class="asset-list">
+          @for (item of statusBreakdown; track item.label) {
+            <div class="asset-row" [class]="'asset-' + item.tone">
+              <span>{{ item.label }}</span>
+              <strong>{{ item.total }}</strong>
+            </div>
+          } @empty {
+            <p class="empty-message">No status data available.</p>
+          }
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Quick actions</h2>
+            <p>Shortcuts for the most used modules</p>
+          </div>
+        </div>
+
+        <div class="quick-actions">
+          <a routerLink="/incidents" class="quick-card">
+            <h3>Manage incidents</h3>
+            <p>Review, filter and update tickets.</p>
+          </a>
+
+          <a routerLink="/assets" class="quick-card">
+            <h3>Asset inventory</h3>
+            <p>Prepare the next module for TI assets.</p>
+          </a>
+
+          <a routerLink="/users" class="quick-card">
+            <h3>User management</h3>
+            <p>Control roles and assignees.</p>
+          </a>
+        </div>
+      </article>
+    </div>
+  }
+</section>
